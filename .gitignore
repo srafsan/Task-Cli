@@ -16,4 +16,5 @@ __pycache__/
 .env
 
 # Others
-tasks.json
+.DS_Store
+/tasks.json
