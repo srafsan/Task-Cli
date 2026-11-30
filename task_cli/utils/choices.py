@@ -9,6 +9,7 @@ class CommandType(StrEnum):
     MARK_DONE = "mark-done"
     LIST = "list"
 
+
 class StatusType(StrEnum):
     TODO = "todo"
     DONE = "done"

@@ -6,6 +6,7 @@ from task_cli.utils import choices
 
 FILE_PATH = Path("tasks.json")
 
+
 def load_tasks() -> list[dict]:
     if not FILE_PATH.exists():
         return []
@@ -16,9 +17,11 @@ def load_tasks() -> list[dict]:
         except json.JSONDecodeError:
             return []
 
+
 def save_tasks(tasks: list[dict]) -> None:
     with open(FILE_PATH, "w") as file:
         json.dump(tasks, file, indent=4)
+
 
 def add_task(description: str) -> None:
     tasks = load_tasks()
@@ -37,3 +40,16 @@ def add_task(description: str) -> None:
     tasks.append(new_task)
     save_tasks(tasks=tasks)
     print(f"Task added successfully. (ID: {task_id})")
+
+
+def update_task(task_id: int, task_description: str) -> None:
+    tasks = load_tasks()
+    now = datetime.now().isoformat()
+
+    for task in tasks:
+        if task["id"] == task_id:
+            task["description"] = task_description
+            task["updatedAt"] = now
+            break
+
+    save_tasks(tasks=tasks)

@@ -7,9 +7,13 @@
 # Python cache
 __pycache__/
 *.py[cod]
+*.pyc
 
 # Package metadata
 *.egg-info
 
 # Environment
 .env
+
+# Others
+tasks.json
