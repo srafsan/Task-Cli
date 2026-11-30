@@ -1,6 +1,6 @@
 import sys
 
-from task_cli.storage import add_task, update_task
+from task_cli.storage import add_task, delete_task, update_task
 from task_cli.utils import choices
 
 
@@ -8,12 +8,16 @@ def main():
     command = sys.argv[1]
 
     if command == choices.CommandType.ADD:
-        comment = sys.argv[2]
-        add_task(comment)
+        task_description = sys.argv[2]
+        add_task(task_description)
 
     elif command == choices.CommandType.UPDATE:
         task_id, task_description = int(sys.argv[2]), sys.argv[3]
         update_task(task_id, task_description)
+
+    elif command == choices.CommandType.DELETE:
+        task_id = int(sys.argv[2])
+        delete_task(task_id)
 
 
 if __name__ == "__main__":

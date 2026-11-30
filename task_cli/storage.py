@@ -53,3 +53,16 @@ def update_task(task_id: int, task_description: str) -> None:
             break
 
     save_tasks(tasks=tasks)
+    print(f"Task updated successfully. (ID: {task_id})")
+
+
+def delete_task(task_id: int) -> None:
+    tasks = load_tasks()
+    updated_tasks = [task for task in tasks if task["id"] != task_id]
+
+    if len(updated_tasks) == len(tasks):
+        print(f"Task not found. (ID: {task_id})")
+        return
+
+    save_tasks(updated_tasks)
+    print(f"Task deleted successfully. (ID: {task_id})")
