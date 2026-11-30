@@ -18,9 +18,14 @@ def load_tasks() -> list[dict]:
             return []
 
 
-def save_tasks(tasks: list[dict]) -> None:
-    with open(FILE_PATH, "w") as file:
-        json.dump(tasks, file, indent=4)
+def save_tasks(tasks: list[dict]) -> bool:
+    try:
+        with open(FILE_PATH, "w", encoding="utf-8") as file:
+            json.dump(tasks, file, indent=4)
+        return True
+    except OSError as e:
+        print(f"Error: Failed to save tasks ({e}).")
+        return False
 
 
 def add_task(description: str) -> None:
@@ -32,14 +37,14 @@ def add_task(description: str) -> None:
     new_task = {
         "id": task_id,
         "description": description,
-        "status": choices.StatusType.TODO,
+        "status": choices.StatusType.TODO.value,
         "createdAt": now,
         "updatedAt": now,
     }
 
     tasks.append(new_task)
-    save_tasks(tasks=tasks)
-    print(f"Task added successfully. (ID: {task_id})")
+    if save_tasks(tasks=tasks):
+        print(f"Task added successfully. (ID: {task_id})")
 
 
 def update_task(task_id: int, task_description: str) -> None:
@@ -49,8 +54,8 @@ def update_task(task_id: int, task_description: str) -> None:
     for task in tasks:
         if task["id"] == task_id:
             task.update(description=task_description, updatedAt=now)
-            save_tasks(tasks=tasks)
-            print(f"Task updated successfully. (ID: {task_id})")
+            if save_tasks(tasks=tasks):
+                print(f"Task updated successfully. (ID: {task_id})")
             return
 
     print(f"Task not found. (ID: {task_id})")
@@ -64,8 +69,8 @@ def delete_task(task_id: int) -> None:
         print(f"Task not found. (ID: {task_id})")
         return
 
-    save_tasks(updated_tasks)
-    print(f"Task deleted successfully. (ID: {task_id})")
+    if save_tasks(updated_tasks):
+        print(f"Task deleted successfully. (ID: {task_id})")
 
 
 def update_task_progress(task_id: int, task_status: str) -> None:
@@ -75,9 +80,12 @@ def update_task_progress(task_id: int, task_status: str) -> None:
 
     for task in tasks:
         if task["id"] == task_id:
+            if task.get("status") == status:
+                print(f"Task (ID: {task_id}) is already marked as '{status}'.")
+                return
             task.update(status=status, updatedAt=now)
-            save_tasks(tasks=tasks)
-            print(f"Task status updated successfully. (ID: {task_id})")
+            if save_tasks(tasks=tasks):
+                print(f"Task status updated successfully. (ID: {task_id})")
             return
 
     print(f"Task not found. (ID: {task_id})")
