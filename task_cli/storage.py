@@ -48,12 +48,12 @@ def update_task(task_id: int, task_description: str) -> None:
 
     for task in tasks:
         if task["id"] == task_id:
-            task["description"] = task_description
-            task["updatedAt"] = now
-            break
+            task.update(description=task_description, updatedAt=now)
+            save_tasks(tasks=tasks)
+            print(f"Task updated successfully. (ID: {task_id})")
+            return
 
-    save_tasks(tasks=tasks)
-    print(f"Task updated successfully. (ID: {task_id})")
+    print(f"Task not found. (ID: {task_id})")
 
 
 def delete_task(task_id: int) -> None:
@@ -66,3 +66,18 @@ def delete_task(task_id: int) -> None:
 
     save_tasks(updated_tasks)
     print(f"Task deleted successfully. (ID: {task_id})")
+
+
+def update_task_progress(task_id: int, task_status: str) -> None:
+    tasks = load_tasks()
+    now = datetime.now().isoformat()
+    status = choices.status_type_map[choices.StatusType(task_status)]
+
+    for task in tasks:
+        if task["id"] == task_id:
+            task.update(status=status, updatedAt=now)
+            save_tasks(tasks=tasks)
+            print(f"Task status updated successfully. (ID: {task_id})")
+            return
+
+    print(f"Task not found. (ID: {task_id})")

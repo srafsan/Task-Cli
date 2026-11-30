@@ -11,6 +11,12 @@ class CommandType(StrEnum):
 
 
 class StatusType(StrEnum):
-    TODO = "todo"
-    DONE = "done"
-    IN_PROGRESS = "in-progress"
+    TODO = "mark-todo"
+    DONE = "mark-done"
+    IN_PROGRESS = "mark-in-progress"
+
+status_type_map ={
+    StatusType.TODO: "todo",
+    StatusType.DONE: "done",
+    StatusType.IN_PROGRESS: "in-progress"
+}
