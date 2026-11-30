@@ -1,3 +1,15 @@
-.venv
-task_cli.egg-info
-.vscode
+# VS Code
+.vscode/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Package metadata
+*.egg-info
+
+# Environment
+.env
