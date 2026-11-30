@@ -1,1 +1,39 @@
-# Task storage logic (reading/writing tasks.json) will go here
+import json
+from datetime import datetime
+from pathlib import Path
+
+from task_cli.utils import choices
+
+FILE_PATH = Path("tasks.json")
+
+def load_tasks() -> list[dict]:
+    if not FILE_PATH.exists():
+        return []
+
+    with open(FILE_PATH, "r") as file:
+        try:
+            return json.load(file)
+        except json.JSONDecodeError:
+            return []
+
+def save_tasks(tasks: list[dict]) -> None:
+    with open(FILE_PATH, "w") as file:
+        json.dump(tasks, file, indent=4)
+
+def add_task(description: str) -> None:
+    tasks = load_tasks()
+
+    task_id = max((task["id"] for task in tasks), default=0) + 1
+    now = datetime.now().isoformat()
+
+    new_task = {
+        "id": task_id,
+        "description": description,
+        "status": choices.StatusType.TODO,
+        "createdAt": now,
+        "updatedAt": now,
+    }
+
+    tasks.append(new_task)
+    save_tasks(tasks=tasks)
+    print(f"Task added successfully. (ID: {task_id})")
