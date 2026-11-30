@@ -1,6 +1,13 @@
 import sys
 
-from task_cli.storage import add_task, delete_task, update_task, update_task_progress
+from task_cli.storage import (
+    add_task,
+    delete_task,
+    get_tasks,
+    get_tasks_by_status,
+    update_task,
+    update_task_progress,
+)
 from task_cli.utils import choices
 
 
@@ -19,9 +26,19 @@ def main() -> None:
         task_id = int(sys.argv[2])
         delete_task(task_id)
 
-    elif command in [choices.CommandType.MARK_IN_PROGRESS, choices.CommandType.MARK_DONE]:
+    elif command in [
+        choices.CommandType.MARK_IN_PROGRESS,
+        choices.CommandType.MARK_DONE,
+    ]:
         task_id = int(sys.argv[2])
         update_task_progress(task_id, command)
+
+    elif command == choices.CommandType.LIST:
+        if len(sys.argv) == 3:
+            status = sys.argv[2]
+            get_tasks_by_status(status)
+        else:
+            get_tasks()
 
     else:
         print("Command not available.")

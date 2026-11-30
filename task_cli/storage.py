@@ -81,3 +81,13 @@ def update_task_progress(task_id: int, task_status: str) -> None:
             return
 
     print(f"Task not found. (ID: {task_id})")
+
+def get_tasks() -> None:
+    tasks = load_tasks()
+    print(tasks)
+
+def get_tasks_by_status(task_status: str) -> None:
+    tasks = load_tasks()
+
+    tasks_by_status = [task for task in tasks if task["status"] == task_status]
+    print(tasks_by_status)
